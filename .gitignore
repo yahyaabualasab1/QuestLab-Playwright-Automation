@@ -35,3 +35,6 @@ screenshots/setup/*
 !screenshots/task1-network/
 screenshots/task1-network/*
 !screenshots/task1-network/html-report.png
+!screenshots/task2-mocking/
+screenshots/task2-mocking/*
+!screenshots/task2-mocking/html-report.png

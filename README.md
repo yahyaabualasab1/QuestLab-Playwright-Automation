@@ -155,21 +155,21 @@ Original HTML SHA-256:
 
 Local generated reports: `playwright-report/index.html` and
 `test-results/results.json`. These remain ignored; only the explicitly reviewed
-setup and Task 1 evidence screenshots are included in Git.
+setup, Task 1 and Task 2 evidence screenshots are included in Git.
 Successful first-attempt tests retain no screenshots, videos or retry traces,
 as required by the existing configuration.
 
-**Project status: Task 1 completed and verified.**
+**Project status: Tasks 1 and 2 completed and verified.**
 
 ## Planned practical work
 
-The setup smoke test and Task 1 are implemented. Tasks 2-7 and the Final Practical
+The setup smoke test and Tasks 1-2 are implemented. Tasks 3-7 and the Final Practical
 remain placeholders:
 
 | Folder | Planned work |
 | --- | --- |
 | [`tests/task1-network/`](tests/task1-network/README.md) | Completed: Network Interception; 4 passed in 34.4 seconds, Chromium headed; 0 failed, flaky or skipped |
-| `tests/task2-mocking/` | Request/response mocking |
+| [`tests/task2-mocking/`](tests/task2-mocking/README.md) | Completed: Request and Response Mocking; 6 passed in 16.3 seconds, Chromium headed; 0 failed, flaky or skipped |
 | `tests/task3-cross-browser/` | Cross-browser testing |
 | `tests/task4-screenshots/` | Screenshots |
 | `tests/task5-video/` | Video recording |
@@ -185,11 +185,25 @@ npm test -- tests/task1-network --project=chromium --headed
 npm run report
 ```
 
+To run the completed Task 2 tests:
+
+```powershell
+npm run typecheck
+npm test -- tests/task2-mocking --project=chromium --headed
+npm run report
+```
+
+Task 2 mocks real document/font responses because QuestLab simulates API
+operations internally. See the [Task 2 documentation](tests/task2-mocking/README.md)
+for all six scenarios, verified results, limitations and the
+[reviewed report screenshot](screenshots/task2-mocking/html-report.png).
+
 Local setup changes: added `scripts/serve.cjs`; updated `playwright.config.ts`,
 `tests/setup/smoke.spec.ts`, the `start` script in `package.json`, and this README.
 Task 1 was manually implemented and verified; its objectives, techniques,
 results and limitations are documented in the [Task 1 README](tests/task1-network/README.md).
-Tasks 2-7 and the Final Practical remain unimplemented. Publications include only
+Task 2 response mocking is implemented and verified. Tasks 3-7 and the Final
+Practical remain unimplemented. Publications include only
 reviewed source, documentation and explicitly approved evidence screenshots.
 The original application, dependencies, browser binaries, generated
 reports, traces, logs, profiles, caches and secrets are excluded. No previous
