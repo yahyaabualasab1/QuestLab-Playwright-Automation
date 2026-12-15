@@ -38,3 +38,14 @@ screenshots/task1-network/*
 !screenshots/task2-mocking/
 screenshots/task2-mocking/*
 !screenshots/task2-mocking/html-report.png
+/references/
+!screenshots/task3-cross-browser/
+screenshots/task3-cross-browser/*
+!screenshots/task3-cross-browser/html-report.png
+!screenshots/task3-cross-browser/chromium.png
+!screenshots/task3-cross-browser/firefox.png
+!screenshots/task3-cross-browser/webkit.png
+!screenshots/task3-cross-browser/BUG-01-deadlock.png
+!screenshots/task3-cross-browser/BUG-02-play-again.png
+!screenshots/task3-cross-browser/BUG-03-duplicate-reward.png
+!screenshots/task3-cross-browser/T3-NEW-01-coupon-markup.png

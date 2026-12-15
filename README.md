@@ -155,22 +155,29 @@ Original HTML SHA-256:
 
 Local generated reports: `playwright-report/index.html` and
 `test-results/results.json`. These remain ignored; only the explicitly reviewed
-setup, Task 1 and Task 2 evidence screenshots are included in Git.
+setup and reviewed Task 1-3 evidence screenshots are included in Git.
 Successful first-attempt tests retain no screenshots, videos or retry traces,
 as required by the existing configuration.
 
-**Project status: Tasks 1 and 2 completed and verified.**
+**Project status: Tasks 1-2 verified; Task 3 implemented and executed with four
+confirmed application findings remaining open.**
+
+Task 3 reviewed all three worksheets in the local, ignored
+`references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx`: 149 manual cases
+and six prior bug reports. The [traceability matrix](docs/test-traceability-matrix.md)
+records every original ID: 113 fully verified, six partial, four defect-blocked
+and 26 unimplemented cases. Source reference files stay local and excluded from Git.
 
 ## Planned practical work
 
-The setup smoke test and Tasks 1-2 are implemented. Tasks 3-7 and the Final Practical
+The setup smoke test and Tasks 1-3 are implemented. Tasks 4-7 and the Final Practical
 remain placeholders:
 
 | Folder | Planned work |
 | --- | --- |
 | [`tests/task1-network/`](tests/task1-network/README.md) | Completed: Network Interception; 4 passed in 34.4 seconds, Chromium headed; 0 failed, flaky or skipped |
 | [`tests/task2-mocking/`](tests/task2-mocking/README.md) | Completed: Request and Response Mocking; 6 passed in 16.3 seconds, Chromium headed; 0 failed, flaky or skipped |
-| `tests/task3-cross-browser/` | Cross-browser testing |
+| [`tests/task3-cross-browser/`](tests/task3-cross-browser/README.md) | Executed: 77 workflows per desktop engine; 219 passed / 12 failed overall in 32.4m; zero flaky/skipped; three existing defects and one new finding reproduced in all three engines |
 | `tests/task4-screenshots/` | Screenshots |
 | `tests/task5-video/` | Video recording |
 | `tests/task6-trace/` | Trace inspection |
@@ -198,11 +205,25 @@ operations internally. See the [Task 2 documentation](tests/task2-mocking/README
 for all six scenarios, verified results, limitations and the
 [reviewed report screenshot](screenshots/task2-mocking/html-report.png).
 
+To run Task 3 in all three desktop engines:
+
+```powershell
+npm run typecheck
+npm test -- tests/task3-cross-browser --project=chromium --project=firefox --project=webkit
+npm run report
+```
+
+See the [Task 3 documentation](tests/task3-cross-browser/README.md) for original
+manual IDs, controlled setup limitations, actual per-engine results, the secondary
+teardown timeout and [reviewed evidence](screenshots/task3-cross-browser/html-report.png).
+The suite keeps correct expectations and exits nonzero while the reported
+application defects remain.
+
 Local setup changes: added `scripts/serve.cjs`; updated `playwright.config.ts`,
 `tests/setup/smoke.spec.ts`, the `start` script in `package.json`, and this README.
 Task 1 was manually implemented and verified; its objectives, techniques,
 results and limitations are documented in the [Task 1 README](tests/task1-network/README.md).
-Task 2 response mocking is implemented and verified. Tasks 3-7 and the Final
+Task 2 response mocking and Task 3 desktop automation are implemented. Tasks 4-7 and the Final
 Practical remain unimplemented. Publications include only
 reviewed source, documentation and explicitly approved evidence screenshots.
 The original application, dependencies, browser binaries, generated
