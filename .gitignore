@@ -32,3 +32,6 @@ screenshots/*
 !screenshots/setup/
 screenshots/setup/*
 !screenshots/setup/html-report.png
+!screenshots/task1-network/
+screenshots/task1-network/*
+!screenshots/task1-network/html-report.png

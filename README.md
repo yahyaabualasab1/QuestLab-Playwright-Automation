@@ -154,20 +154,21 @@ Original HTML SHA-256:
 `a36f03903cfa1ec7745322fb5cd1df77cfc9b2762b64e9095b661976a8e3e537`.
 
 Local generated reports: `playwright-report/index.html` and
-`test-results/results.json`. These remain ignored; only the reviewed setup
-screenshot is included in Git.
+`test-results/results.json`. These remain ignored; only the explicitly reviewed
+setup and Task 1 evidence screenshots are included in Git.
 Successful first-attempt tests retain no screenshots, videos or retry traces,
 as required by the existing configuration.
 
-**Project readiness: READY for Task 1.**
+**Project status: Task 1 completed and verified.**
 
 ## Planned practical work
 
-Only the setup smoke test is implemented. These task folders remain placeholders:
+The setup smoke test and Task 1 are implemented. Tasks 2-7 and the Final Practical
+remain placeholders:
 
 | Folder | Planned work |
 | --- | --- |
-| `tests/task1-network/` | Network inspection |
+| [`tests/task1-network/`](tests/task1-network/README.md) | Completed: Network Interception; 4 passed in 34.4 seconds, Chromium headed; 0 failed, flaky or skipped |
 | `tests/task2-mocking/` | Request/response mocking |
 | `tests/task3-cross-browser/` | Cross-browser testing |
 | `tests/task4-screenshots/` | Screenshots |
@@ -176,20 +177,20 @@ Only the setup smoke test is implemented. These task folders remain placeholders
 | `tests/task7-mobile/` | Mobile emulation |
 | `tests/final-practical/` | Final practical |
 
-To start Task 1:
+To run the completed Task 1 tests:
 
 ```powershell
 # Run from the repository root with the original HTML in app/.
-code .\tests\task1-network\network.spec.ts
-# Implement and save the Task 1 test, then:
-npm test -- tests/task1-network --project=chromium
+npm test -- tests/task1-network --project=chromium --headed
 npm run report
 ```
 
 Local setup changes: added `scripts/serve.cjs`; updated `playwright.config.ts`,
 `tests/setup/smoke.spec.ts`, the `start` script in `package.json`, and this README.
-No Tasks 1-7 or Final Practical tests are implemented. The initial repository
-publication includes only reviewed project setup files and the setup report
-screenshot. The original application, dependencies, browser binaries, generated
+Task 1 was manually implemented and verified; its objectives, techniques,
+results and limitations are documented in the [Task 1 README](tests/task1-network/README.md).
+Tasks 2-7 and the Final Practical remain unimplemented. Publications include only
+reviewed source, documentation and explicitly approved evidence screenshots.
+The original application, dependencies, browser binaries, generated
 reports, traces, logs, profiles, caches and secrets are excluded. No previous
 training repositories were modified.
