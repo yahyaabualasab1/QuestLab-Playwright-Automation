@@ -1,0 +1,10 @@
+{
+  "terminal.integrated.env.windows": {
+    "TEMP": "${workspaceFolder}\\.temp",
+    "TMP": "${workspaceFolder}\\.temp",
+    "TMPDIR": "${workspaceFolder}\\.temp",
+    "PLAYWRIGHT_BROWSERS_PATH": "${workspaceFolder}\\.playwright-browsers",
+    "npm_config_cache": "${workspaceFolder}\\.npm-cache",
+    "npm_config_logs_dir": "${workspaceFolder}\\.npm-cache\\_logs"
+  }
+}

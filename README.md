@@ -1,0 +1,195 @@
+# QuestLab Playwright Automation
+
+ITG QA Engineering, Week 12, Module 22: Playwright Automation Advanced.
+Stack: Node.js 24, Playwright Test 1.66.0, TypeScript 5.9.3.
+
+The application is the original `app/questlab_qa_training_sandbox.html`, served at
+http://127.0.0.1:3000/. The former remote URL returned HTTP 404 and is no longer
+used for tests. The original HTML is unchanged.
+
+## Obtain the original application
+
+The original QuestLab HTML is **not included in this repository** because
+redistribution permission has not been confirmed. Obtain an authorized copy
+from your instructor and place it at this path relative to the repository root:
+
+```text
+app/questlab_qa_training_sandbox.html
+```
+
+This file is ignored by Git and must remain local. The server and smoke tests
+require it; they cannot run from a fresh clone until it is supplied.
+
+For a fresh clone, open a PowerShell terminal in the repository root and run:
+
+```powershell
+powershell -NoProfile -File .\scripts\install.ps1
+npm run install:browsers
+npm run test:setup
+```
+
+Existing installations do not need to reinstall dependencies or browsers.
+
+## Local application server
+
+`scripts/serve.cjs` uses only Node.js built-in modules and serves the original
+HTML bytes at `/` and `/questlab_qa_training_sandbox.html`. It listens only on
+`127.0.0.1:3000` and does not expose repository files.
+
+Playwright's `webServer` configuration automatically starts the server, waits
+for HTTP readiness, and stops it after the run. `use.baseURL` points to this local
+server. No manual server startup is needed for tests.
+
+For manual application use:
+
+```powershell
+npm start
+# Open http://127.0.0.1:3000/ and stop the server with Ctrl+C when finished.
+```
+
+Stop any manually started server before testing. `reuseExistingServer: false`
+ensures that tests start their own server and report a port conflict rather than
+silently reusing an unrelated process.
+
+The original HTML references Tailwind CSS and Google Fonts online. Local serving
+does not remove these external resources; internet access is still needed for the
+original styling. The verified smoke run loaded the original application without
+mocking or substituting these resources.
+
+## Existing installation and storage
+
+Dependencies and browsers are already installed; no reinstall is needed.
+No dependency declarations, lockfile, browser installation, or existing storage
+configuration were changed for the local server setup.
+
+Open this folder as the VS Code workspace. Existing `.vscode/settings.json`
+settings configure new integrated Windows terminals. The existing project
+wrappers also load storage settings before Playwright starts outside VS Code.
+The local server loads the same existing environment helper. Global npm settings
+are unchanged.
+
+All directories below are relative to the repository root. Keep your checkout
+on a drive with sufficient free space; storage paths follow the project folder.
+
+| Data | Directory |
+| --- | --- |
+| npm cache and logs | `.npm-cache/` |
+| Temporary files, transient profiles and downloads | `.temp/` |
+| Browser binaries, FFmpeg and Winldd | `.playwright-browsers/` |
+| Test artifacts and JSON results | `test-results/` |
+| HTML report | `playwright-report/` |
+| Future manually saved screenshots | `screenshots/` |
+
+Run `npm run storage:check` to print absolute paths. For future persistent
+contexts, use `.browser-profiles/`; keep custom screenshots/downloads inside
+the project. Existing Git ignore rules protect caches, browser binaries, profiles,
+test artifacts, logs and environment secrets.
+
+## Test commands and configuration
+
+```powershell
+npm run test:setup
+npm test
+npm test -- --project=firefox
+npm run test:headed -- --project=chromium
+npm run test:ui
+npm run typecheck
+npm run report
+npm run trace -- test-results/<test-folder>/trace.zip
+```
+
+All existing test settings are preserved: one worker, one retry, a 45-second
+test timeout, a 30-second navigation timeout and 10-second action/assertion
+timeouts. Screenshots are saved only on failure, videos retained on failure,
+and traces collected on the first retry. HTML reports open manually.
+Each run replaces the previous test results.
+
+| Project | Device preset | Engine |
+| --- | --- | --- |
+| `chromium` | Desktop Chrome | Chromium |
+| `firefox` | Desktop Firefox | Firefox |
+| `webkit` | Desktop Safari | WebKit |
+| `mobile-chrome` | Pixel 5 | Chromium |
+| `mobile-safari` | iPhone 12 | WebKit |
+
+Mobile projects emulate device settings rather than using physical phones.
+
+## Actual local verification - 15 December 2026
+
+`npm run typecheck` passed. Both verified setup executions used one worker:
+
+| Execution | Started (Asia/Jerusalem) | Duration | Passed | Failed | Flaky | Skipped |
+| --- | --- | --- | --- | --- | --- | --- |
+| Initial setup execution | 12:32:13 | 56.2 seconds | 5 | 0 | 0 | 0 |
+| Independent headed execution | 12:42:07 | 1.9 minutes | 5 | 0 | 0 | 0 |
+
+The independent execution's saved JSON records 115.1 seconds, displayed as
+1.9 minutes in the HTML report. Its existing report and reviewed screenshot
+were inspected for publication; no tests were rerun for the initial Git commit.
+
+[View the reviewed setup HTML report screenshot](screenshots/setup/html-report.png).
+
+| Smoke project | Initial execution | Independent headed execution |
+| --- | --- | --- |
+| Chromium | Passed | Passed |
+| Firefox | Passed | Passed |
+| WebKit | Passed | Passed |
+| Mobile Chrome (Pixel 5) | Passed | Passed |
+| Mobile Safari (iPhone 12) | Passed | Passed |
+
+Every project verified HTTP success and the QuestLab title, then clicked Grid
+Arena, Power Shop and Leaderboard, checked that each selected panel was visible
+and the other panels were hidden, and verified the Leaderboard table.
+
+Additional verification:
+- The server response exactly matched the original HTML bytes.
+- The server returned 404 for a repository file outside the application.
+- Port 3000 was free before the run and refused connections after completion,
+  confirming automatic server startup and shutdown.
+- SHA-256 checks confirmed unchanged HTML, lockfile, `.npmrc`, VS Code storage
+  settings, environment helper and Playwright wrapper.
+- Dependency declarations remained unchanged; no packages or browsers were installed.
+
+Original HTML SHA-256:
+`a36f03903cfa1ec7745322fb5cd1df77cfc9b2762b64e9095b661976a8e3e537`.
+
+Local generated reports: `playwright-report/index.html` and
+`test-results/results.json`. These remain ignored; only the reviewed setup
+screenshot is included in Git.
+Successful first-attempt tests retain no screenshots, videos or retry traces,
+as required by the existing configuration.
+
+**Project readiness: READY for Task 1.**
+
+## Planned practical work
+
+Only the setup smoke test is implemented. These task folders remain placeholders:
+
+| Folder | Planned work |
+| --- | --- |
+| `tests/task1-network/` | Network inspection |
+| `tests/task2-mocking/` | Request/response mocking |
+| `tests/task3-cross-browser/` | Cross-browser testing |
+| `tests/task4-screenshots/` | Screenshots |
+| `tests/task5-video/` | Video recording |
+| `tests/task6-trace/` | Trace inspection |
+| `tests/task7-mobile/` | Mobile emulation |
+| `tests/final-practical/` | Final practical |
+
+To start Task 1:
+
+```powershell
+# Run from the repository root with the original HTML in app/.
+code .\tests\task1-network\network.spec.ts
+# Implement and save the Task 1 test, then:
+npm test -- tests/task1-network --project=chromium
+npm run report
+```
+
+Local setup changes: added `scripts/serve.cjs`; updated `playwright.config.ts`,
+`tests/setup/smoke.spec.ts`, the `start` script in `package.json`, and this README.
+No Tasks 1-7 or Final Practical tests are implemented. The initial repository
+publication includes only reviewed project setup files and the setup report
+screenshot. The original application, dependencies, browser binaries, generated
+reports, traces, logs, profiles, caches and secrets are excluded. No previous
+training repositories were modified.

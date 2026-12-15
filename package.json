@@ -1,0 +1,30 @@
+{
+  "name": "questlab-playwright-automation",
+  "version": "1.0.0",
+  "description": "QuestLab Module 22 advanced Playwright practical training",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "storage:check": "node scripts/storage-check.cjs",
+    "install:browsers": "node scripts/storage-check.cjs && node scripts/playwright.cjs install chromium firefox webkit",
+    "browsers:list": "node scripts/playwright.cjs install --list",
+    "test": "node scripts/playwright.cjs test",
+    "test:setup": "node scripts/playwright.cjs test tests/setup",
+    "test:headed": "node scripts/playwright.cjs test --headed",
+    "test:ui": "node scripts/playwright.cjs test --ui",
+    "report": "node scripts/playwright.cjs show-report playwright-report",
+    "trace": "node scripts/playwright.cjs show-trace",
+    "typecheck": "tsc --noEmit",
+    "install:dependencies": "powershell -NoProfile -File scripts/install.ps1",
+    "verify:browsers": "node scripts/verify-browsers.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "5.9.3"
+  },
+  "private": true
+}
