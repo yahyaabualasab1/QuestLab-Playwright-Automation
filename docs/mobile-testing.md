@@ -8,11 +8,12 @@ handling, state guards, native D-Pad taps, responsive geometry, usable shop
 operations and a touch-driven checkout/navigation workflow on the original local
 QuestLab application. Correct application failures remain failing assertions.
 
-All three worksheets of the authoritative local
-`references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx` were read without
+All three worksheets of the authoritative
+[manual workbook](../references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx) were read without
 saving it: Grid Arena, Power Shop and Bug Reports. Source coordinates, types,
-steps and expected results were retained in ignored local analysis. No workbook
-content or original HTML is published. Workbook BUG-05 maps to **PS-S12-TC-002**;
+steps and expected results were retained in ignored local analysis. At execution
+time the original files were excluded; the unchanged [QuestLab HTML](../app/questlab_qa_training_sandbox.html)
+and workbook are now included in the repository. Workbook BUG-05 maps to **PS-S12-TC-002**;
 it is separate from seeded application `BUG_05`, which changes leaderboard sorting.
 Seeded bugs were disabled throughout.
 

@@ -14,8 +14,10 @@ workflows tagged `@diagnostics` and reuses one existing defect reproduction.
 | Existing BUG-03 failure diagnostics | Exact `GA-S13-TC-004` test in [known-defects.spec.ts](../tests/regression/known-defects.spec.ts). Its original correct expectation and controlled board prerequisite are unchanged. Both attempts failed for duplicate milestone payment. No new defect workflow or trace-specific spec was needed. |
 
 Existing helpers, functional/network/smoke/regression tests, global configuration,
-one worker, one retry and storage settings are unchanged. Original HTML/Excel
-remain local and ignored. No dependencies or browser installations were changed.
+one worker, one retry and storage settings were unchanged by this phase. At that
+time, the original HTML/Excel were local and ignored. They are now included
+unchanged in the repository; see the [current setup](../README.md#application-and-testing-reference).
+No dependencies or browser installations were changed.
 
 The four existing findings were reviewed: BUG-01 unplayable deadlock recovery,
 BUG-02 zero Undo after Play Again, BUG-03 repeated milestone payment and
@@ -188,7 +190,8 @@ Only these nine PNGs are allowed under `screenshots/diagnostics/`:
 | [Actual Trace Viewer](../screenshots/diagnostics/trace-viewer.png) | 171,974 |
 
 All were visually reviewed for relevance and publication safety. Raw ZIPs, HTML
-reports, JSON results, videos, snapshots and private references stay excluded.
+reports, JSON results, videos, snapshots and private analysis stay excluded.
+The original application and manual workbook are included unchanged in Git.
 
 ## Verification and limitations
 

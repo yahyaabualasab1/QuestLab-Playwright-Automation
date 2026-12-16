@@ -1,5 +1,8 @@
 # Structural refactoring audit - 16 December 2026
 
+> Current repository setup: the unchanged [QuestLab HTML](../app/questlab_qa_training_sandbox.html) and [manual testing workbook](../references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx) are now included in Git. Follow the [current clone-and-run instructions](../README.md#application-and-testing-reference). Statements below about obtaining separate copies, exclusions or unpublished originals describe the earlier policy at the time of the recorded work; historical commands, results and evidence are preserved.
+
+
 This commit reorganizes the existing automation by testing area. No workflow,
 assertion, expected result, manual ID, tag or application behavior was redesigned.
 Validation is structural only; full runtime regression remains pending.

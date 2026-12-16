@@ -10,8 +10,8 @@ Stack: Node.js 24, Playwright Test 1.66.0 and TypeScript 5.9.3.
 ## Project structure
 
 ```text
-app/                              Original HTML; local and ignored
-references/                       Manual workbook; local and ignored
+app/                              Original QuestLab HTML included in Git
+references/                       Original manual workbook included in Git
 tests/
   smoke/smoke.spec.ts              Application loading and navigation
   functional/grid-arena.spec.ts    Game behavior, controls and statistics
@@ -34,30 +34,37 @@ scripts/                          Server and storage-aware tooling
 .vscode/settings.json             Persistent workspace terminal environment
 ```
 
-## Application and local references
+## Application and testing reference
 
-Obtain an authorized original HTML copy from your instructor and place it at
-`app/questlab_qa_training_sandbox.html`. It is excluded from Git because
-redistribution permission has not been confirmed. The dependency-free Node.js
-server serves it at **http://127.0.0.1:3000/**.
+The repository includes the unchanged original
+[QuestLab application](app/questlab_qa_training_sandbox.html) and
+[manual testing workbook](references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx).
+No separate application or workbook download is required. The dependency-free
+Node.js server serves the application at **http://127.0.0.1:3000/**.
 
-The authoritative manual workbook is
-`references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx`. Keep it local;
-`references/` is ignored. Tests do not parse this workbook at runtime.
+The workbook is the authoritative manual reference; tests do not parse it at runtime.
 Leaderboard, checkout and API-like telemetry run in client memory rather than an
 HTTP backend. Original styling still uses external Tailwind and Google Fonts.
+Credential-like strings and preset accounts in the sandbox are fictional training
+fixtures. Both original files are published without changing their contents.
 
-For a fresh clone, after placing the authorized HTML:
+For a fresh clone, open PowerShell in your preferred parent folder on drive D:
 
 ```powershell
+git clone https://github.com/yahyaabualasab1/QuestLab-Playwright-Automation.git
+Set-Location QuestLab-Playwright-Automation
 powershell -NoProfile -File .\scripts\install.ps1
 npm run install:browsers
 npm run storage:check
 npm run typecheck
+npm run test:smoke -- --project=chromium
 ```
 
-Existing installations need no reinstall. No dependencies or browsers were
-installed during refactoring. Playwright starts/stops the local server. For
+The existing install script and Playwright wrapper keep dependencies, browser
+binaries, caches, temporary files and artifacts inside the project. These are
+setup instructions; no tests, dependency installations or browser installations
+were run for the reference-inclusion commit. Existing installations need no reinstall.
+Playwright starts/stops the local server. For
 manual access use `npm start`, then stop it with Ctrl+C before testing:
 `reuseExistingServer: false` deliberately reports port conflicts.
 
@@ -218,7 +225,8 @@ storage configuration before Playwright loads outside VS Code.
 | Future persistent profiles | `.browser-profiles/` |
 
 The one-worker, one-retry, timeout, failure-only screenshot/video and first-retry
-trace policies are unchanged. References, dependencies, binaries, profiles,
+trace policies are unchanged. The original HTML and workbook are tracked;
+dependencies, binaries, profiles,
 caches, generated reports, videos, traces, logs and secrets stay excluded from
 Git. Evidence allowlists permit only the reviewed images.
 

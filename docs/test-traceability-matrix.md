@@ -2,7 +2,7 @@
 
 > Historical structural-refactoring note (before the mobile update): Paths updated on 16 December 2026. Coverage and execution results remain the historical 15 December 2026 records; no runtime regression was performed during refactoring. Original manual IDs, coverage classifications, defect mappings and planned training stages are unchanged. See [execution history](cross-browser-execution.md) and [structural validation](structural-refactoring.md).
 
-Authoritative local source: `references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx` (not published).
+Authoritative source: [QuestLab_Manual_Testing_Power_Shop_Executed.xlsx](../references/QuestLab_Manual_Testing_Power_Shop_Executed.xlsx), now included unchanged in the repository.
 All 3 worksheets reviewed: Grid Arena (89 cases), Power Shop (60 cases), Bug Reports (6 reports). Total: 149 unique manual cases across 32 scenarios.
 Original IDs are retained; surrounding whitespace in one source ID is trimmed for matching only. No IDs are invented or renamed.
 
@@ -16,7 +16,7 @@ Historical execution is documented in prior task READMEs; earlier tests are not 
 Full = every relevant manual expected result and required data variation asserted and passed in all three desktop projects. Partial = checks exist but source steps/expectations remain. Defect-blocked = correct assertions implemented but expected behavior failed. Not automated = no current case implementation.
 Original desktop results below remain Task 3 records, separate from workbook Pass/Fail/Blocked values. Mobile evidence is explicitly labeled and appended only to the 16 newly evidenced rows. Virtual-time checks and controlled board fixtures are explicitly described in the Task 3 README.
 Bug IDs come from the Bug Reports worksheet. Some inline Actual cells cite different numbers (for example duplicate rewards cite BUG-04 there but BUG-03 in Bug Reports); the report-sheet relationship is authoritative. Application seeded BUG_01-style flags are a different identifier system.
-Only concise scenario summaries/IDs are published; workbook steps, personal metadata and original reference files stay local.
+This matrix retains concise scenario summaries/IDs. The original manual workbook and application are now included unchanged in the repository; detailed generated analysis and test artifacts remain local.
 
 | Original manual ID | Scenario | Feasibility | Prior coverage / test | Automation reference (desktop/mobile) | Current coverage | Execution status | Related defect ID | Planned stage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
