@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { openStable, shop, add, coupon, totals, coins, toast, products, start,
-  initialStats, lives, freezeClock, board, readGame, arrange, mergingBoard, events } from './helpers';
+  initialStats, lives, freezeClock, board, readGame, arrange, mergingBoard, events } from '../../helpers/questlab.helpers';
 
 test.beforeEach(async ({ page }) => { await openStable(page); await shop(page); });
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { openStable, start, readGame, board, arrange, mergingBoard, deadlockBoard,
-  freezeClock, lives, initialStats, shop, add, coins, events, toast } from './helpers';
+  freezeClock, lives, initialStats, shop, add, coins, events, toast } from '../../helpers/questlab.helpers';
 
 test.beforeEach(async ({ page }) => openStable(page));
 

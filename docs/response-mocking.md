@@ -1,4 +1,13 @@
-# Task 2 - Request and Response Mocking
+# Response mocking (historical Task 2)
+
+> Historical execution record: the results below were obtained on 15 December 2026, before the 16 December 2026 structural refactoring. Original task names and commands are retained as provenance. Markdown links and the implementation table point to current locations. No runtime tests were rerun for this refactor.
+
+Current equivalent command (not executed during refactoring):
+
+```powershell
+npm test -- tests/network/mocking.spec.ts --project=chromium --headed
+```
+
 
 ## Objectives and application analysis
 
@@ -77,7 +86,7 @@ were required after execution.
 
 ## Evidence and publication
 
-[Reviewed HTML report screenshot](../../screenshots/task2-mocking/html-report.png)
+[Reviewed HTML report screenshot](../screenshots/response-mocking/html-report.png)
 
 The generated HTML report was opened locally, checked for all six test cases and
 the exact pass/fail/flaky/skipped counts, captured and visually inspected. Local

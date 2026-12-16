@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { openStable, start, arrange, deadlockBoard, mergingBoard, freezeClock, coins, lives } from './helpers';
+import { openStable, start, arrange, deadlockBoard, mergingBoard, freezeClock, coins, lives } from '../../helpers/questlab.helpers';
 
 // These assert correct workbook expectations and deliberately remain failures
 // while the reported stable-build defects exist. No test.fail()/skip() masking.

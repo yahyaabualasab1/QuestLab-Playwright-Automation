@@ -1,4 +1,13 @@
-# Task 3 - Cross-Browser Testing
+# Desktop functional and defect execution (historical Task 3)
+
+> Historical execution record: the results below were obtained on 15 December 2026, before the 16 December 2026 structural refactoring. Original task names and commands are retained as provenance. Markdown links and the implementation table point to current locations. No runtime tests were rerun for this refactor.
+
+Current equivalent command (not executed during refactoring):
+
+```powershell
+npm test -- tests/functional tests/regression --project=chromium --project=firefox --project=webkit
+```
+
 
 ## Reference methodology and scope
 
@@ -16,7 +25,7 @@ from OOXML without saving or modifying it or adding dependencies.
 | Bug Reports | 0 | 6 previously reported defects |
 | Total | 149 unique cases | 32 scenarios |
 
-The [traceability matrix](../../docs/test-traceability-matrix.md) contains every
+The [traceability matrix](test-traceability-matrix.md) contains every
 original case ID, source scenario, feasibility, previous automation overlap,
 current test reference, coverage/execution, defect relationship and planned stage.
 Only an accidental surrounding space in one source ID is trimmed for matching.
@@ -33,10 +42,10 @@ Earlier suites are preserved and were not rerun during Task 3.
 
 | File | Purpose |
 | --- | --- |
-| `grid-arena.spec.ts` | Menu/start state, board dimensions/rendering, four directions, merging/scoring, invalid moves, statistics, virtual-time timers, pause/resume, Undo, lives/Game Over, milestone, keyboard/D-Pad, events and score submission. |
-| `power-shop.spec.ts` | Catalog, all product additions, quantity/removal, calculations, coupon variations, checkout/balance boundaries, power-up effects, cart persistence, telemetry, quantity 50, invalid markup, localization and input isolation. |
-| `known-defects.spec.ts` | Separate reproductions of workbook BUG-01, BUG-02 and BUG-03 on the stable build. Correct expectations remain failing assertions. |
-| `helpers.ts` | Shared UI operations, typed state inspection, explicitly labeled arranged-board prerequisites, deterministic mode and virtual-clock setup. |
+| [tests/functional/grid-arena.spec.ts](../tests/functional/grid-arena.spec.ts) | Menu/start state, board dimensions/rendering, four directions, merging/scoring, invalid moves, statistics, virtual-time timers, pause/resume, Undo, lives/Game Over, milestone, keyboard/D-Pad, events and score submission. |
+| [tests/functional/power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Catalog, all product additions, quantity/removal, calculations, coupon variations, checkout/balance boundaries, power-up effects, cart persistence, telemetry, quantity 50, invalid markup, localization and input isolation. |
+| [tests/regression/known-defects.spec.ts](../tests/regression/known-defects.spec.ts) | Separate reproductions of workbook BUG-01, BUG-02 and BUG-03 on the stable build. Correct expectations remain failing assertions. |
+| [helpers/questlab.helpers.ts](../helpers/questlab.helpers.ts) | Shared UI operations, typed state inspection, explicitly labeled arranged-board prerequisites, deterministic mode and virtual-clock setup. |
 
 Every test title contains its original manual ID(s); combined workflows only group
 closely related cases. Each test gets a fresh browser context and document. Five
@@ -157,14 +166,14 @@ preserve the workbook's expected behavior pending a specification change.
 
 | Evidence | Content |
 | --- | --- |
-| [HTML report](../../screenshots/task3-cross-browser/html-report.png) | Overall 231 / 219 passed / 12 failed / zero flaky or skipped. |
-| [Chromium](../../screenshots/task3-cross-browser/chromium.png) | Four failed entries filtered to Chromium. |
-| [Firefox](../../screenshots/task3-cross-browser/firefox.png) | Four failed entries filtered to Firefox. |
-| [WebKit](../../screenshots/task3-cross-browser/webkit.png) | Four failed entries filtered to WebKit. |
-| [BUG-01](../../screenshots/task3-cross-browser/BUG-01-deadlock.png) | Full board and remaining lives after failed recovery. |
-| [BUG-02](../../screenshots/task3-cross-browser/BUG-02-play-again.png) | New game showing zero Undo charges. |
-| [BUG-03](../../screenshots/task3-cross-browser/BUG-03-duplicate-reward.png) | Repeated milestone and 450-Coin balance. |
-| [T3-NEW-01](../../screenshots/task3-cross-browser/T3-NEW-01-coupon-markup.png) | Rejected markup rendered in the notification. |
+| [HTML report](../screenshots/cross-browser/html-report.png) | Overall 231 / 219 passed / 12 failed / zero flaky or skipped. |
+| [Chromium](../screenshots/cross-browser/chromium.png) | Four failed entries filtered to Chromium. |
+| [Firefox](../screenshots/cross-browser/firefox.png) | Four failed entries filtered to Firefox. |
+| [WebKit](../screenshots/cross-browser/webkit.png) | Four failed entries filtered to WebKit. |
+| [BUG-01](../screenshots/cross-browser/BUG-01-deadlock.png) | Full board and remaining lives after failed recovery. |
+| [BUG-02](../screenshots/cross-browser/BUG-02-play-again.png) | New game showing zero Undo charges. |
+| [BUG-03](../screenshots/cross-browser/BUG-03-duplicate-reward.png) | Repeated milestone and 450-Coin balance. |
+| [T3-NEW-01](../screenshots/cross-browser/T3-NEW-01-coupon-markup.png) | Rejected markup rendered in the notification. |
 
 Project-filtered screenshots retain the report's global totals in the header;
 their four filtered entries provide per-engine defect evidence. Captures are

@@ -1,4 +1,13 @@
-# Task 1 - Network Interception
+# Network interception (historical Task 1)
+
+> Historical execution record: the results below were obtained on 15 December 2026, before the 16 December 2026 structural refactoring. Original task names and commands are retained as provenance. Markdown links and the implementation table point to current locations. No runtime tests were rerun for this refactor.
+
+Current equivalent command (not executed during refactoring):
+
+```powershell
+npm test -- tests/network/network.spec.ts --project=chromium --headed
+```
+
 
 Completed on the local QuestLab application at `http://127.0.0.1:3000/` using
 Playwright and TypeScript. The objective is to intercept, observe, block and
@@ -53,6 +62,6 @@ not redistributed.
 
 ## Evidence
 
-[Reviewed Task 1 HTML report screenshot](../../screenshots/task1-network/html-report.png)
+[Reviewed Task 1 HTML report screenshot](../screenshots/network-interception/html-report.png)
 
 Generated HTML reports, JSON results, traces, logs and caches remain ignored.
