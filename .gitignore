@@ -60,3 +60,15 @@ screenshots/diagnostics/*
 !screenshots/diagnostics/html-report.png
 !screenshots/diagnostics/defect-html-report.png
 !screenshots/diagnostics/trace-viewer.png
+!screenshots/mobile/
+screenshots/mobile/*
+!screenshots/mobile/pixel5-gameplay.png
+!screenshots/mobile/iphone12-gameplay.png
+!screenshots/mobile/pixel5-checkout.png
+!screenshots/mobile/iphone12-checkout.png
+!screenshots/mobile/BUG-05-320px-chromium.png
+!screenshots/mobile/BUG-05-320px-webkit.png
+!screenshots/mobile/tile-readability-320px.png
+!screenshots/mobile/webkit-board-375px.png
+!screenshots/mobile/chromium-viewport-320px.png
+!screenshots/mobile/html-report.png

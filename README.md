@@ -1,7 +1,7 @@
 # QuestLab QA Automation
 
 A feature-based Playwright and TypeScript project for functional, network,
-mocking, diagnostics and defect regression testing of the local QuestLab QA Training Sandbox.
+mocking, diagnostics, mobile and defect regression testing of the local QuestLab QA Training Sandbox.
 Developed during **ITG QA Engineering, Week 12, Module 22: Playwright Automation
 Advanced**. Historical training-task records are retained under `docs/`.
 
@@ -19,7 +19,10 @@ tests/
   network/network.spec.ts         Request interception and monitoring
   network/mocking.spec.ts          Real-resource response mocking
   regression/known-defects.spec.ts Stable-build defect reproductions
-  mobile/                         Planned; placeholder only
+  mobile/touch-controls.spec.ts    Directional gestures, D-Pad and state guards
+  mobile/responsive-layout.spec.ts Viewport, text geometry and BUG-05 regression
+  mobile/mobile-workflows.spec.ts Touch checkout and section navigation
+  mobile/mobile.helpers.ts        Mobile input and geometry utilities
   accessibility/                  Planned; placeholder only
   diagnostics/screenshots.spec.ts Full-page, element and checkpoint attachments
   diagnostics/video.spec.ts       Scoped successful purchase recording
@@ -72,9 +75,10 @@ the desktop script selects Chromium, Firefox and WebKit.
 | Mocking only | `npm run test:mocking -- --project=chromium` |
 | Known-defect regression | `npm run test:regression -- --project=webkit` |
 | Focused diagnostics | `npm test -- tests/diagnostics --project=chromium` |
-| All suites on desktop engines | `npm run test:desktop` |
+| Mobile emulation suite | `npm test -- tests/mobile --project=mobile-chrome --project=mobile-safari` |
+| Existing suites on desktop engines | `npm run test:desktop -- tests/smoke tests/functional tests/network tests/regression tests/diagnostics` |
 | Historical functional/regression scope, current paths | `npm run test:desktop -- tests/functional tests/regression` |
-| All configured projects | `npm test` |
+| Existing suites, all configured projects | `npm test -- tests/smoke tests/functional tests/network tests/regression tests/diagnostics` |
 | Existing smoke tags | `npm test -- --grep @smoke` |
 | Headed functional execution | `npm run test:functional -- --project=chromium --headed` |
 | Discovery only | `npm test -- --list` |
@@ -88,6 +92,9 @@ installation, browser verification/listing, storage, headed, report and trace
 commands remain available. The smoke directory contains the original setup
 workflow; five existing functional workflows retain `@smoke`, and six response
 mocking workflows retain `@mock`.
+Mobile workflows carry `@mobile` and require the two mobile project selections.
+The broad `test:desktop` script also discovers mobile files unless explicit suite
+paths are supplied; its implementation and global configuration are unchanged.
 
 ## Historical results and structural validation
 
@@ -128,11 +135,27 @@ Three videos played to completion, and the trace was inspected with Playwright's
 CLI and visual Trace Viewer. These focused runs do not complete full regression.
 See [diagnostics results, commands and local artifact paths](docs/diagnostics.md).
 
+The **16 December 2026 mobile phase** added ten workflows, bringing the project
+to **100 unique workflows**. The final mobile suite ran 20 instances in 257.7s:
+Pixel 5/Chromium and iPhone 12/WebKit each recorded **7 passed, 3 failed, zero
+flaky/skipped**, with one retry for each failure. BUG-05 header clipping and tile
+overflow reproduced in both; Chromium also showed overflow at 320px, and WebKit
+showed a non-square board at 375px. Swipe handlers passed in both engines, with
+native browser swipe input in Chromium and explicitly synthetic events in WebKit.
+These are emulated devices. [Mobile methodology, coverage and evidence](docs/mobile-testing.md)
+documents the focused runs and limitations; no broader regression was executed.
+A separate BUG-05 screenshot follow-up reproduced clipping; one WebKit retry
+also timed out waiting for checkout scroll stability, as documented locally.
+
 ## Coverage and findings
 
 The [traceability matrix](docs/test-traceability-matrix.md) preserves all **149
-manual IDs**: 113 full, 6 partial, 4 defect-blocked and 26 unimplemented cases.
-These classifications and recorded results are historical and unchanged.
+manual IDs**. Current calculated coverage is **114 full, 12 partial, 8
+defect-blocked and 15 unimplemented cases**. Six swipe cases remain partial
+because native WebKit gesture evidence is unavailable. The tablet case is full
+for its passing 768px steps; its combined workflow fails at smaller widths.
+The historical desktop baseline remains 113 full, 6 partial, 4 defect-blocked and
+26 unimplemented, with its original execution results retained.
 The original 77-workflow scope references 123 manual IDs; controlled-state and
 virtual-clock limitations remain documented.
 
@@ -142,6 +165,10 @@ virtual-clock limitations remain documented.
 | BUG-02 | Play Again should restore one Undo charge; it retained zero. |
 | BUG-03 | Repeating the same 2048 milestone through Undo should not pay again; balance became 450 instead of 350. |
 | T3-NEW-01 | Rejected coupon markup should not insert HTML; a bold element appeared in its notification. |
+| Workbook BUG-05 | At 320px, the QA header control extends to x=360.98 and is clipped in both mobile engines. |
+| MOB-NEW-01 | Four-digit tile text exceeds cell boundaries at 320px in both engines; this confirms a source-note observation. |
+| MOB-NEW-02 | WebKit's board wrapper measures 301×329 instead of square at 375px. |
+| MOB-NEW-03 | Chromium's 320px client viewport has 362px layout/scroll width. |
 
 The first three reproductions remain in `tests/regression/known-defects.spec.ts`.
 The coupon finding stays in `tests/functional/power-shop.spec.ts`; no workflow was
@@ -157,14 +184,17 @@ The workbook's separate accessibility/mobile defect mappings are preserved.
 - [Desktop functional/regression history](docs/cross-browser-execution.md)
 - [Structural audit and migration report](docs/structural-refactoring.md)
 - [Diagnostics: screenshots, videos and trace analysis](docs/diagnostics.md)
+- [Mobile and responsive testing](docs/mobile-testing.md)
 - [Manual traceability](docs/test-traceability-matrix.md)
 - Reviewed reports: [setup](screenshots/setup/html-report.png),
   [network](screenshots/network-interception/html-report.png),
   [mocking](screenshots/response-mocking/html-report.png) and
-  [cross-browser](screenshots/cross-browser/html-report.png).
+  [cross-browser](screenshots/cross-browser/html-report.png), and
+  [mobile](screenshots/mobile/html-report.png).
 
 All 11 historical images are preserved byte-for-byte; nine reviewed diagnostics
-PNGs were added under `screenshots/diagnostics/`. Original command blocks and
+PNGs were added under `screenshots/diagnostics/`. All 20 pre-mobile images remain
+unchanged; ten reviewed mobile PNGs are under `screenshots/mobile/`. Original command blocks and
 historical images may show old task paths; active links and current command
 equivalents use the new structure. Detailed execution artifacts, including
 `.temp/task3-final-run/`, remain local and ignored.
@@ -192,9 +222,12 @@ trace policies are unchanged. References, dependencies, binaries, profiles,
 caches, generated reports, videos, traces, logs and secrets stay excluded from
 Git. Evidence allowlists permit only the reviewed images.
 
-Planned work includes the 36 cases short of full verification, unresolved
-findings, mobile/touch and responsive checks, accessibility and real zoom, and
-E2E scenarios. Mobile, accessibility and E2E directories contain only placeholders.
+Planned work includes the 35 cases short of full verification, unresolved
+findings, native WebKit/physical-device gestures, accessibility and real zoom, and
+E2E scenarios. Accessibility and E2E directories contain only placeholders.
 Diagnostics added two workflows without increasing manual-case coverage or
 introducing abstraction layers. Detailed new artifacts remain local under
 `.temp/diagnostics/`; the historical `.temp/task3-final-run/` archive is unchanged.
+Mobile artifacts are isolated under `.temp/mobile/`; earlier cross-browser and
+diagnostics archives are unchanged. The mobile phase evidences eleven previously
+unimplemented manual cases and supplements five already-full D-Pad cases.
