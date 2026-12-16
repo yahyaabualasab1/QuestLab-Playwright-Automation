@@ -1,7 +1,7 @@
 # QuestLab QA Automation
 
 A feature-based Playwright and TypeScript project for functional, network,
-mocking and defect regression testing of the local QuestLab QA Training Sandbox.
+mocking, diagnostics and defect regression testing of the local QuestLab QA Training Sandbox.
 Developed during **ITG QA Engineering, Week 12, Module 22: Playwright Automation
 Advanced**. Historical training-task records are retained under `docs/`.
 
@@ -21,7 +21,8 @@ tests/
   regression/known-defects.spec.ts Stable-build defect reproductions
   mobile/                         Planned; placeholder only
   accessibility/                  Planned; placeholder only
-  diagnostics/                    Planned; placeholder only
+  diagnostics/screenshots.spec.ts Full-page, element and checkpoint attachments
+  diagnostics/video.spec.ts       Scoped successful purchase recording
   e2e/                            Planned; placeholder only
 helpers/questlab.helpers.ts        Existing shared helpers
 docs/                             Traceability, history and structural audit
@@ -70,6 +71,7 @@ the desktop script selects Chromium, Firefox and WebKit.
 | Network and mocking | `npm run test:network -- --project=chromium` |
 | Mocking only | `npm run test:mocking -- --project=chromium` |
 | Known-defect regression | `npm run test:regression -- --project=webkit` |
+| Focused diagnostics | `npm test -- tests/diagnostics --project=chromium` |
 | All suites on desktop engines | `npm run test:desktop` |
 | Historical functional/regression scope, current paths | `npm run test:desktop -- tests/functional tests/regression` |
 | All configured projects | `npm test` |
@@ -117,6 +119,15 @@ and unchanged test bodies do not establish full runtime equivalence.
 231-instance scope is only `tests/functional` plus `tests/regression`.
 Discovery in mobile projects does not establish mobile functional coverage.
 
+The **16 December 2026 diagnostics phase** added two focused Chromium workflows:
+**2 passed in 12.2s**, with no failures, flaky or skipped tests. A separate run of
+the existing BUG-03 reproduction recorded **1 failed in 8.7s**, with its initial
+attempt and one retry both observing 450 Coins instead of 350; no flaky/skipped
+tests. Automatic failure screenshots/videos and a retry trace were verified.
+Three videos played to completion, and the trace was inspected with Playwright's
+CLI and visual Trace Viewer. These focused runs do not complete full regression.
+See [diagnostics results, commands and local artifact paths](docs/diagnostics.md).
+
 ## Coverage and findings
 
 The [traceability matrix](docs/test-traceability-matrix.md) preserves all **149
@@ -145,13 +156,15 @@ The workbook's separate accessibility/mobile defect mappings are preserved.
 - [Response mocking history](docs/response-mocking.md)
 - [Desktop functional/regression history](docs/cross-browser-execution.md)
 - [Structural audit and migration report](docs/structural-refactoring.md)
+- [Diagnostics: screenshots, videos and trace analysis](docs/diagnostics.md)
 - [Manual traceability](docs/test-traceability-matrix.md)
 - Reviewed reports: [setup](screenshots/setup/html-report.png),
   [network](screenshots/network-interception/html-report.png),
   [mocking](screenshots/response-mocking/html-report.png) and
   [cross-browser](screenshots/cross-browser/html-report.png).
 
-All 11 published images are preserved byte-for-byte. Original command blocks and
+All 11 historical images are preserved byte-for-byte; nine reviewed diagnostics
+PNGs were added under `screenshots/diagnostics/`. Original command blocks and
 historical images may show old task paths; active links and current command
 equivalents use the new structure. Detailed execution artifacts, including
 `.temp/task3-final-run/`, remain local and ignored.
@@ -180,6 +193,8 @@ caches, generated reports, videos, traces, logs and secrets stay excluded from
 Git. Evidence allowlists permit only the reviewed images.
 
 Planned work includes the 36 cases short of full verification, unresolved
-findings, mobile/touch and responsive checks, accessibility and real zoom,
-diagnostics and E2E scenarios. Planned directories contain only placeholders.
-No new workflows, Excel case automation or abstraction layers were introduced.
+findings, mobile/touch and responsive checks, accessibility and real zoom, and
+E2E scenarios. Mobile, accessibility and E2E directories contain only placeholders.
+Diagnostics added two workflows without increasing manual-case coverage or
+introducing abstraction layers. Detailed new artifacts remain local under
+`.temp/diagnostics/`; the historical `.temp/task3-final-run/` archive is unchanged.

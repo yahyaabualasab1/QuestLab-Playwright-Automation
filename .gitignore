@@ -49,3 +49,14 @@ screenshots/cross-browser/*
 !screenshots/cross-browser/BUG-02-play-again.png
 !screenshots/cross-browser/BUG-03-duplicate-reward.png
 !screenshots/cross-browser/T3-NEW-01-coupon-markup.png
+!screenshots/diagnostics/
+screenshots/diagnostics/*
+!screenshots/diagnostics/grid-menu-full-page.png
+!screenshots/diagnostics/grid-active-full-page.png
+!screenshots/diagnostics/grid-active-element.png
+!screenshots/diagnostics/shop-cart-before-checkout.png
+!screenshots/diagnostics/shop-purchase-success.png
+!screenshots/diagnostics/BUG-03-automatic-failure.png
+!screenshots/diagnostics/html-report.png
+!screenshots/diagnostics/defect-html-report.png
+!screenshots/diagnostics/trace-viewer.png
