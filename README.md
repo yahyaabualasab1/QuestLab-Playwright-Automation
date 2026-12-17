@@ -1,11 +1,36 @@
 # QuestLab QA Automation
 
 A feature-based Playwright and TypeScript project for functional, network,
-mocking, diagnostics, mobile, accessibility and defect regression testing of the local QuestLab QA Training Sandbox.
+mocking, diagnostics, mobile, accessibility, integrated E2E and defect regression testing of the local QuestLab QA Training Sandbox.
 Developed during **ITG QA Engineering, Week 12, Module 22: Playwright Automation
 Advanced**. Historical training-task records are retained under `docs/`.
 
 Stack: Node.js 24, Playwright Test 1.66.0 and TypeScript 5.9.3.
+
+## Final delivery — 17 December 2026
+
+**122 workflows; 355 applicable instances executed: 320 passed, 35 failed, 0 flaky, 0 skipped.** Pass rate: **90.14%**. One worker and the existing one retry produced 390 total attempts. Wall time: **71m 8.294s**; report durations sum to 70m 54.107s. All five planned project runs completed; regression remains failed.
+
+| Project | Executed | Passed | Failed | Flaky | Skipped | Duration |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| chromium | 111 | 103 | 8 | 0 | 0 | 613.555s |
+| firefox | 110 | 99 | 11 | 0 | 0 | 1259.004s |
+| webkit | 110 | 100 | 10 | 0 | 0 | 2035.699s |
+| mobile-chrome | 12 | 9 | 3 | 0 | 0 | 182.684s |
+| mobile-safari | 12 | 9 | 3 | 0 | 0 | 163.165s |
+| **Total** | **355** | **320** | **35** | **0** | **0** | **4254.107s** |
+
+There are **11 open application findings**. Of the 35 failed instances, 27 reproduce known findings, five stop at Firefox keyboard prerequisites and three stop at WebKit natural-gameplay expiry/test timeouts. Those limitations remain unresolved; no application defects were fixed or assertions weakened.
+
+Manual coverage: **149 cases — 127 Full, 12 Partial, 10 Defect-blocked, 0 Not automated**. PS-S07-TC-003 is now Partial following unsuccessful final WebKit verification; its earlier passing record is retained. No new workflow or confirmed application defect was added.
+
+Read the [final execution report and scoped commands](docs/final-test-report.md), [consolidated defect report](docs/defect-report.md) and [traceability matrix](docs/test-traceability-matrix.md). Reviewed evidence: [summary](screenshots/final-regression/summary.png), [chromium](screenshots/final-regression/chromium-html-report.png), [firefox](screenshots/final-regression/firefox-html-report.png), [webkit](screenshots/final-regression/webkit-html-report.png), [mobile-chrome](screenshots/final-regression/mobile-chrome-html-report.png), [mobile-safari](screenshots/final-regression/mobile-safari-html-report.png). All 64 prior screenshots remain unchanged; six final images bring the published total to **70**. Raw artifacts are ignored under `.temp/final-regression/`.
+
+## Objectives and architecture
+
+Demonstrate reliable UI automation against the original QuestLab sandbox, trace 149 manual cases to executable checks, and retain visible defect assertions and reproducible evidence across desktop/mobile engines. Tests are organized by feature, using shared state/navigation helpers and scoped natural-gameplay, mobile and accessibility utilities. Playwright starts a dependency-free Node HTTP server; the unchanged HTML holds the application logic. TypeScript validates the test layer.
+
+Capabilities include network interception and real-resource response mocking, gameplay/cart/coupon/inventory checks, integrated user journeys, cross-engine desktop verification, emulated touch/reflow, keyboard/ARIA/computed-name checks, selected text contrast and diagnostic artifacts. QuestLab has no real application backend. Remaining native WebKit swipe, human screen-reader/focus and actual browser zoom gaps prevent claims of full manual verification or WCAG compliance.
 
 ## Project structure
 
@@ -71,8 +96,7 @@ npm run test:smoke -- --project=chromium
 
 The existing install script and Playwright wrapper keep dependencies, browser
 binaries, caches, temporary files and artifacts inside the project. These are
-setup instructions; no tests, dependency installations or browser installations
-were run for the reference-inclusion commit. Existing installations need no reinstall.
+setup instructions. Existing installations need no reinstall; final delivery reused installed dependencies and browsers.
 Playwright starts/stops the local server. For
 manual access use `npm start`, then stop it with Ctrl+C before testing:
 `reuseExistingServer: false` deliberately reports port conflicts.
@@ -97,8 +121,8 @@ the desktop script selects Chromium, Firefox and WebKit.
 | Accessibility suite | `npm test -- tests/accessibility --project=chromium` |
 | Existing suites on desktop engines | `npm run test:desktop -- tests/smoke tests/functional tests/network tests/regression tests/diagnostics` |
 | Historical functional/regression scope, current paths | `npm run test:desktop -- tests/functional tests/regression` |
-| Existing suites, all configured projects | `npm test -- tests/smoke tests/functional tests/network tests/regression tests/diagnostics` |
-| Existing smoke tags | `npm test -- --grep @smoke` |
+| Complete applicable project matrix | Use the [scoped final regression commands](docs/final-test-report.md#browser-selection-and-execution); avoid unfiltered all-project execution. |
+| Existing smoke tags, Chromium | `npm test -- --grep @smoke --project=chromium` |
 | Headed functional execution | `npm run test:functional -- --project=chromium --headed` |
 | Discovery only | `npm test -- --list` |
 | TypeScript | `npm run typecheck` |
@@ -112,12 +136,13 @@ commands remain available. The smoke directory contains the original setup
 workflow; five existing functional workflows retain `@smoke`, and six response
 mocking workflows retain `@mock`.
 Mobile workflows carry `@mobile` and require the two mobile project selections.
-Accessibility workflows carry `@a11y`; execute them on Chromium, the engine
-verified in this phase and required by the computed-accessibility-tree helper.
+Accessibility workflows carry `@a11y`. Only PS-S12-TC-005 requires Chromium CDP; other accessibility workflows now have three-engine final execution. Use the scoped selection in the final report.
 The broad `test:desktop` script also discovers mobile files unless explicit suite
 paths are supplied; its implementation and global configuration are unchanged.
 
 ## Historical results and structural validation
+
+The dated phase records below are preserved history. Statements about pending regression describe those phases; current delivery statistics appear above.
 
 These executions occurred on **15 December 2026, before structural refactoring**.
 
@@ -222,7 +247,9 @@ native D-Pad/UI taps, with no native swipe or physical-device claim. Manual
 coverage and the 11 confirmed findings are unchanged. See
 [E2E documentation, results and evidence](docs/e2e-testing.md). No full regression ran.
 
-## Coverage and findings
+## Coverage and findings (pre-final phase history)
+
+The following baseline and observations are preserved from the E2E phase. Current final coverage is **127 / 12 / 10 / 0**; see the delivery section and final report for the WebKit verification limitation.
 
 The [traceability matrix](docs/test-traceability-matrix.md) preserves all **149
 manual IDs**. Current calculated coverage is **128 Full, 11 Partial, 10
@@ -263,6 +290,9 @@ are unchanged.
 The workbook's separate accessibility/mobile defect mappings are preserved.
 
 ## Documentation and evidence
+
+- [Final regression and project delivery](docs/final-test-report.md)
+- [Consolidated confirmed defects](docs/defect-report.md)
 
 - [Setup and original training history](docs/training-history.md)
 - [Network interception history](docs/network-interception.md)
@@ -320,9 +350,9 @@ dependencies, binaries, profiles,
 caches, generated reports, videos, traces, logs and secrets stay excluded from
 Git. Evidence allowlists permit only the reviewed images.
 
-Planned work includes the 21 cases short of full verification, unresolved
+Planned work includes the 22 cases short of full verification, unresolved
 findings, native WebKit/physical-device gestures, wider accessibility/browser
-verification, human screen-reader testing, actual zoom, and broader E2E browser coverage.
+verification, human screen-reader testing, actual zoom, and resolution of final WebKit natural-play timing failures. Desktop E2E has now executed on all three engines, with the failures reported above.
 The E2E directory now contains five integrated journeys.
 Diagnostics added two workflows without increasing manual-case coverage or
 introducing abstraction layers. Detailed new artifacts remain local under

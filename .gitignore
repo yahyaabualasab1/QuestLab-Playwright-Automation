@@ -110,3 +110,12 @@ screenshots/e2e/*
 !screenshots/e2e/mobile-safari-journey.png
 !screenshots/e2e/desktop-html-report.png
 !screenshots/e2e/mobile-html-report.png
+
+!screenshots/final-regression/
+screenshots/final-regression/*
+!screenshots/final-regression/chromium-html-report.png
+!screenshots/final-regression/firefox-html-report.png
+!screenshots/final-regression/mobile-chrome-html-report.png
+!screenshots/final-regression/mobile-safari-html-report.png
+!screenshots/final-regression/summary.png
+!screenshots/final-regression/webkit-html-report.png
