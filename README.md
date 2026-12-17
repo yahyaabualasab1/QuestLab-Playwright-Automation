@@ -33,7 +33,9 @@ tests/
   accessibility/a11y.helpers.ts   Keyboard, browser AX and contrast utilities
   diagnostics/screenshots.spec.ts Full-page, element and checkpoint attachments
   diagnostics/video.spec.ts       Scoped successful purchase recording
-  e2e/                            Planned; placeholder only
+  e2e/desktop-journeys.spec.ts     Four integrated desktop user journeys
+  e2e/mobile-journey.spec.ts       Native mobile tap purchase/recovery
+  e2e/journey.helpers.ts           Composed natural-play/state utilities
 helpers/questlab.helpers.ts        Existing shared helpers
 docs/                             Traceability, history and structural audit
 screenshots/                      Reviewed historical evidence
@@ -90,6 +92,8 @@ the desktop script selects Chromium, Firefox and WebKit.
 | Known-defect regression | `npm run test:regression -- --project=webkit` |
 | Focused diagnostics | `npm test -- tests/diagnostics --project=chromium` |
 | Mobile emulation suite | `npm test -- tests/mobile --project=mobile-chrome --project=mobile-safari` |
+| Desktop E2E journeys | `npm test -- tests/e2e/desktop-journeys.spec.ts --project=chromium` |
+| Mobile E2E journey | `npm test -- tests/e2e/mobile-journey.spec.ts --project=mobile-chrome --project=mobile-safari` |
 | Accessibility suite | `npm test -- tests/accessibility --project=chromium` |
 | Existing suites on desktop engines | `npm run test:desktop -- tests/smoke tests/functional tests/network tests/regression tests/diagnostics` |
 | Historical functional/regression scope, current paths | `npm run test:desktop -- tests/functional tests/regression` |
@@ -200,6 +204,24 @@ timer helper; separate real-time contexts resolved it without changing original
 assertions or timing tolerance. Interrupted/setup-error logs remain local.
 See [case-by-case review, exact focused commands, results and evidence](docs/remaining-coverage.md).
 
+## E2E integration phase - 17 December 2026
+
+Five new `@e2e` journeys bring the project to **122 unique workflows**. Chromium
+recorded **3 passed, 1 failed, zero flaky/skipped in 112.677s**. The native-tap
+mobile journey passed in both configured emulations: **2 passed, zero failed,
+flaky/skipped in 41.433s**. The lifecycle journey retained BUG-02 on both attempts:
+Play Again leaves zero Undo charges instead of one; score publication, ordering
+and saved-row retention passed. No other test or long reward playthrough was rerun.
+
+Journeys verify pending-cart continuity, natural reward-funded purchases, resumed
+play and Undo, leaderboard/restart continuity, coupon failure recovery and mixed
+power-up effects. QuestLab's wallet, inventory effects and score persistence use
+local simulated logic; no real backend or reload persistence is claimed. The
+lifecycle expiry uses original timer callbacks under virtual time; mobile uses
+native D-Pad/UI taps, with no native swipe or physical-device claim. Manual
+coverage and the 11 confirmed findings are unchanged. See
+[E2E documentation, results and evidence](docs/e2e-testing.md). No full regression ran.
+
 ## Coverage and findings
 
 The [traceability matrix](docs/test-traceability-matrix.md) preserves all **149
@@ -251,6 +273,7 @@ The workbook's separate accessibility/mobile defect mappings are preserved.
 - [Mobile and responsive testing](docs/mobile-testing.md)
 - [Accessibility testing and defect verification](docs/accessibility-testing.md)
 - [Remaining manual coverage and Partial-case review](docs/remaining-coverage.md)
+- [E2E user journeys](docs/e2e-testing.md)
 - [Manual traceability](docs/test-traceability-matrix.md)
 - Reviewed reports: [setup](screenshots/setup/html-report.png),
   [network](screenshots/network-interception/html-report.png),
@@ -259,7 +282,9 @@ The workbook's separate accessibility/mobile defect mappings are preserved.
   [mobile](screenshots/mobile/html-report.png), and
   [accessibility](screenshots/accessibility/html-report.png),
   [remaining coverage](screenshots/remaining-coverage/html-report.png), and
-  [source-precondition keyboard follow-up](screenshots/remaining-coverage/keyboard-report.png).
+  [source-precondition keyboard follow-up](screenshots/remaining-coverage/keyboard-report.png),
+  [desktop E2E](screenshots/e2e/desktop-html-report.png), and
+  [mobile E2E](screenshots/e2e/mobile-html-report.png).
 
 All 11 historical images are preserved byte-for-byte; nine reviewed diagnostics
 PNGs were added under `screenshots/diagnostics/`. All 20 pre-mobile images remain
@@ -297,8 +322,8 @@ Git. Evidence allowlists permit only the reviewed images.
 
 Planned work includes the 21 cases short of full verification, unresolved
 findings, native WebKit/physical-device gestures, wider accessibility/browser
-verification, human screen-reader testing, actual zoom, and E2E scenarios.
-The E2E directory contains only a placeholder.
+verification, human screen-reader testing, actual zoom, and broader E2E browser coverage.
+The E2E directory now contains five integrated journeys.
 Diagnostics added two workflows without increasing manual-case coverage or
 introducing abstraction layers. Detailed new artifacts remain local under
 `.temp/diagnostics/`; the historical `.temp/task3-final-run/` archive is unchanged.
@@ -313,3 +338,7 @@ Remaining-coverage artifacts are isolated under `.temp/remaining-coverage/`. All
 six formerly unimplemented cases now have three-engine evidence; residual native
 gesture, human visual focus and actual-zoom limits remain explicit. The original
 HTML/Excel, configuration, dependencies, storage and historical archives are unchanged.
+
+E2E raw artifacts are isolated under `.temp/e2e/`; eleven reviewed images are
+under `screenshots/e2e/`. All 53 earlier images, original HTML/Excel, existing
+tests/helpers, configuration, dependencies, storage and historical archives are unchanged.

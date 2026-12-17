@@ -97,3 +97,16 @@ screenshots/remaining-coverage/*
 !screenshots/remaining-coverage/focus-shop-webkit.png
 !screenshots/remaining-coverage/html-report.png
 !screenshots/remaining-coverage/keyboard-report.png
+!screenshots/e2e/
+screenshots/e2e/*
+!screenshots/e2e/pause-purchase-resume-undo.png
+!screenshots/e2e/earned-2048-reward.png
+!screenshots/e2e/reward-products-used.png
+!screenshots/e2e/published-final-score.png
+!screenshots/e2e/BUG-02-restarted-inventory.png
+!screenshots/e2e/coupon-mixed-effects.png
+!screenshots/e2e/coupon-effects-used.png
+!screenshots/e2e/mobile-chrome-journey.png
+!screenshots/e2e/mobile-safari-journey.png
+!screenshots/e2e/desktop-html-report.png
+!screenshots/e2e/mobile-html-report.png
