@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { realTimerCase } from './real-time.helpers';
 import { openStable, start, readGame, board, arrange, mergingBoard, deadlockBoard,
   freezeClock, lives, initialStats, shop, add, coins, events, toast } from '../../helpers/questlab.helpers';
 
@@ -42,12 +43,13 @@ test('GA-S02-TC-001 GA-S02-TC-002 GA-S02-TC-003 GA-S03-TC-001 GA-S03-TC-002 GA-S
   expect(dimensions).toEqual([4, 4]);
 });
 
-test('GA-S02-TC-004 GA-S08-TC-001 - Original countdown ticks once per second', async ({ page }) => {
+test('GA-S02-TC-004 GA-S08-TC-001 - Original countdown ticks once per second', async ({ page }, info) => {
   await freezeClock(page); await start(page);
   for (let second = 1; second <= 5; second++) {
     await page.clock.runFor(1000);
     await expect(page.getByTestId('stat-timer')).toHaveText(`${120 - second}s`);
   }
+  await realTimerCase(page,info,'start');
 });
 
 test('GA-S02-TC-005 - New Game resets an active board and core statistics', async ({ page }) => {
@@ -158,7 +160,7 @@ test('GA-S08-TC-002 GA-S08-TC-003 GA-S08-TC-004 GA-S12-TC-001 GA-S12-TC-003 - Ti
   expect((await readGame(page)).timeLeft).toBe(0);
 });
 
-test('GA-S09-TC-001 GA-S09-TC-002 GA-S09-TC-003 GA-S09-TC-004 GA-S16-TC-005 - Pause blocks all inputs and timer; resume accepts movement', { tag: '@smoke' }, async ({ page }) => {
+test('GA-S09-TC-001 GA-S09-TC-002 GA-S09-TC-003 GA-S09-TC-004 GA-S16-TC-005 - Pause blocks all inputs and timer; resume accepts movement', { tag: '@smoke' }, async ({ page }, info) => {
   await freezeClock(page); await start(page); await arrange(page, { grid: mergingBoard });
   await page.getByTestId('btn-pause-game').click();
   await expect(page.getByTestId('game-state-pill')).toHaveText('PAUSED');
@@ -174,9 +176,10 @@ test('GA-S09-TC-001 GA-S09-TC-002 GA-S09-TC-003 GA-S09-TC-004 GA-S16-TC-005 - Pa
   await page.getByTestId('overlay-resume-btn').click();
   await expect(page.getByTestId('game-state-pill')).toHaveText('PLAYING');
   await page.keyboard.press('ArrowLeft'); await expect(page.getByTestId('stat-moves')).toHaveText('1');
+  await realTimerCase(page,info,'paused');
 });
 
-test('GA-S09-TC-005 - Repeated pause/resume retains a single timer and unchanged board', async ({ page }) => {
+test('GA-S09-TC-005 - Repeated pause/resume retains a single timer and unchanged board', async ({ page }, info) => {
   await freezeClock(page); await start(page); const before = await board(page);
   for (let i = 0; i < 3; i++) {
     await page.getByTestId('btn-pause-game').click();
@@ -186,6 +189,7 @@ test('GA-S09-TC-005 - Repeated pause/resume retains a single timer and unchanged
   await expect(page.getByTestId('stat-timer')).toHaveText('115s');
   await expect(page.getByTestId('game-state-pill')).toHaveText('PLAYING');
   expect(await board(page)).toEqual(before); await expect(page.getByTestId('stat-moves')).toHaveText('0');
+  await realTimerCase(page,info,'cycles');
 });
 
 test('GA-S10-TC-001 GA-S10-TC-002 GA-S10-TC-003 GA-S10-TC-005 - Undo restores board and score, consumes one charge, rejects exhausted use', async ({ page }) => {

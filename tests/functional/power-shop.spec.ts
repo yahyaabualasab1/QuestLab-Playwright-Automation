@@ -1,4 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { project, keys } from './natural-play.helpers';
+import { sampleCountdown, timerValue, realTimeContext } from './real-time.helpers';
+import { attachJSON } from '../accessibility/a11y.helpers';
 import { openStable, shop, add, coupon, totals, coins, toast, products, start,
   initialStats, lives, freezeClock, board, readGame, arrange, mergingBoard, events } from '../../helpers/questlab.helpers';
 
@@ -212,13 +215,37 @@ test('PS-S08-TC-004 - Purchased Undo quantities accumulate across separate check
   await page.getByTestId('nav-game').click(); await expect(page.getByTestId('undo-count')).toHaveText('7'); await coins(page, 130);
 });
 
-test('PS-S08-TC-005 - Purchased multiplier doubles the observed merge value', async ({ page }) => {
+test('PS-S08-TC-005 - Purchased multiplier doubles the observed merge value', async ({ page }, info) => {
   await start(page); await page.getByTestId('btn-pause-game').click(); await shop(page);
   await add(page, 'item_boost'); await page.getByTestId('checkout-btn').click();
   await page.getByTestId('nav-game').click(); await expect(page.getByTestId('stat-boost')).toHaveText('2x');
   await arrange(page, { grid: mergingBoard });
   await page.getByTestId('overlay-resume-btn').click(); await page.keyboard.press('ArrowLeft');
   expect((await board(page))[0]).toBe(4); await expect(page.getByTestId('stat-score')).toHaveText('8');
+  await test.step('Natural-board merge after purchasing Boost, without arranged prerequisites', async () => {
+    await openStable(page); await shop(page); await start(page);
+    await page.getByTestId('btn-pause-game').click(); await shop(page);
+    await add(page,'item_boost'); await page.getByTestId('checkout-btn').click();
+    await coins(page,160); await page.getByTestId('nav-game').click();
+    await expect(page.getByTestId('stat-boost')).toHaveText('2x');
+    await page.getByTestId('overlay-resume-btn').click();
+    for (let move=0;move<40;move++) {
+      const before=await readGame(page), grid=await board(page);
+      const candidates=keys.map((_,d)=>({direction:d,...project(grid,d)})).filter(m=>m.changed);
+      expect(candidates.length).toBeGreaterThan(0);
+      const selected=candidates.find(m=>m.points>0)||candidates[move%candidates.length];
+      await page.keyboard.press(keys[selected.direction]);
+      const after=await readGame(page);
+      expect(after.score-before.score).toBe(selected.points*2);
+      if (selected.points>0) {
+        await expect(page.getByTestId('stat-score')).toHaveText(String(after.score));
+        for (const value of selected.grid.filter(v=>v>=4)) expect(after.grid).toContain(value);
+        await attachJSON(info,'natural-boost-merge',{before,after,key:keys[selected.direction],baseMergePoints:selected.points});
+        return;
+      }
+    }
+    throw new Error('Natural merge prerequisite not reached in 40 keyboard moves');
+  });
 });
 
 test('PS-S08-TC-006 - Two boost products keep the multiplier at 2x', async ({ page }) => {
@@ -239,7 +266,7 @@ for (const quantity of [1, 2]) {
   });
 }
 
-test('PS-S08-TC-009 - Chrono extends the active timer while original callbacks keep running', async ({ page }) => {
+test('PS-S08-TC-009 - Chrono extends the active timer while original callbacks keep running', async ({ page }, info) => {
   await freezeClock(page); await start(page); await page.clock.runFor(2000); await shop(page);
   await add(page, 'item_time'); await page.getByTestId('nav-game').click();
   await expect(page.getByTestId('stat-timer')).toHaveText('118s');
@@ -247,6 +274,18 @@ test('PS-S08-TC-009 - Chrono extends the active timer while original callbacks k
   await page.getByTestId('nav-game').click(); await expect(page.getByTestId('stat-timer')).toHaveText('147s');
   await page.clock.runFor(1000); await expect(page.getByTestId('stat-timer')).toHaveText('146s');
   await expect(page.getByTestId('game-state-pill')).toHaveText('PLAYING');
+  const realContext=await realTimeContext(page,info), real=await realContext.newPage();
+  try {
+    await openStable(real); await shop(real); await start(real); await shop(real);
+    await add(real,'item_time'); await real.getByTestId('nav-game').click();
+    const before=await timerValue(real), began=Date.now();
+    await shop(real); await real.getByTestId('checkout-btn').click(); await real.getByTestId('nav-game').click();
+    const after=await timerValue(real), elapsed=(Date.now()-began)/1000;
+    expect(Math.abs(after-(before+30-elapsed)),'Thirty-second extension minus real elapsed time, ±1s sampling').toBeLessThanOrEqual(1);
+    await coins(real,200); await expect(real.getByTestId('game-state-pill')).toHaveText('PLAYING');
+    await attachJSON(info,'real-chrono-extension',{before,after,elapsed});
+    await sampleCountdown(real,info,'real-chrono-continuing-countdown');
+  } finally { await realContext.close(); }
 });
 
 test('PS-S08-TC-011 - MENU purchase grants Undo without starting or changing the board', async ({ page }) => {

@@ -5,12 +5,15 @@ export type Game = {
   timeLeft: number; multiplier: number; status: string; previousGrid: number[] | null;
 };
 
-export async function openStable(page: Page) {
+export async function openStable(page: Page, options: { deterministic?: boolean } = {}) {
   const response = await page.goto('/');
   expect(response?.status()).toBe(200);
   await expect(page.getByTestId('build-badge')).toHaveText('Build 1.0 (Stable)');
   expect(await page.evaluate('SEEDED_BUGS.every(bug => !bug.enabled)')).toBe(true);
   await expect(page.getByTestId('game-grid').locator('[data-value]')).toHaveCount(16);
+  // Keyboard-only manual cases need the fresh page, not the unrelated QA drawer
+  // interaction. Keep seed-42 setup as the default for every existing caller.
+  if (options.deterministic === false) return;
   await page.getByTestId('qa-instructor-btn').click();
   // Keyboard activation avoids pointer geometry on the styled, clipped checkbox.
   const deterministic = page.getByTestId('deterministic-seed-toggle');

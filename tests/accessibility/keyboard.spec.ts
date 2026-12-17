@@ -2,7 +2,10 @@ import { test, expect } from '@playwright/test';
 import { openStable, start, arrange, mergingBoard, coins, totals, toast, add, shop, freezeClock } from '../../helpers/questlab.helpers';
 import { keyboardTo, tabAudit, capture, attachJSON } from './a11y.helpers';
 
-test.beforeEach(async ({ page }) => openStable(page));
+// These workbook cases do not require a seeded game. Closing the setup drawer
+// can strand document focus in installed WebKit; preserve that observation in
+// the remaining-coverage report instead of introducing it as a prerequisite.
+test.beforeEach(async ({ page }) => openStable(page, { deterministic: false }));
 
 test('GA-S20-TC-001 - Grid Arena visible enabled controls are reachable in both Tab directions',
   { tag: '@a11y' }, async ({ page }, info) => {

@@ -16,6 +16,10 @@ tests/
   smoke/smoke.spec.ts              Application loading and navigation
   functional/grid-arena.spec.ts    Game behavior, controls and statistics
   functional/power-shop.spec.ts    Catalog, cart, coupons and checkout
+  functional/desktop-layout.spec.ts Desktop geometry and text readability
+  functional/natural-purchases.spec.ts Natural gameplay and purchase integrations
+  functional/natural-play.helpers.ts Pure move planning and actual keyboard play
+  functional/real-time.helpers.ts Isolated real-clock observations
   network/network.spec.ts         Request interception and monitoring
   network/mocking.spec.ts          Real-resource response mocking
   regression/known-defects.spec.ts Stable-build defect reproductions
@@ -169,20 +173,52 @@ zoom signals did not establish 200%; the 640px fallback is reflow-only evidence.
 No screen-reader session, other browser execution or WCAG compliance claim is
 made. See [accessibility methodology and actual results](docs/accessibility-testing.md).
 
+## Remaining coverage completion - 17 December 2026
+
+Six new workflows implement the six remaining manual cases, bringing the project
+to **117 unique workflows**. The focused corrected-clock run executed 17 new/affected
+workflows in Chromium, Firefox and WebKit: **44 passed, 7 failed, 0 flaky,
+0 skipped in 1295.459s**. A separate follow-up of the
+seven affected keyboard workflows recorded **17 passed, 4 failed, 0 flaky,
+0 skipped in 143.963s**. Each failure also failed on retry.
+Natural UI gameplay reached the first 2048 milestone in each engine (934 moves,
+score 20236), rewarded 100 Coins and funded a Boost purchase. Natural deadlock
+life loss, Heart/mixed purchases, real 120-second expiry, desktop layouts and
+wall-clock countdown/Chrono checks passed. Existing accessibility workflows were
+reused for three-engine verification. Four Firefox keyboard workflows still failed
+at Tab wrap; a local negative-control page reproduced the behavior without
+QuestLab code. Assertions remain unchanged and the affected cases stay Partial.
+The earlier WebKit QA-drawer setup failures remain in the first report. Keyboard
+manual cases now use fresh source preconditions without unnecessary seed-drawer
+setup; all assertions remain, and other helper callers retain seed 42 by default.
+Latest-source traceability covers 18 unique workflows / 54 desktop combinations
+(50 passed, four retained Firefox failures); this is not a combined execution.
+No full regression was run.
+
+The initial run exposed a context-wide mocked-clock assumption in the added
+timer helper; separate real-time contexts resolved it without changing original
+assertions or timing tolerance. Interrupted/setup-error logs remain local.
+See [case-by-case review, exact focused commands, results and evidence](docs/remaining-coverage.md).
+
 ## Coverage and findings
 
 The [traceability matrix](docs/test-traceability-matrix.md) preserves all **149
-manual IDs**. Current calculated coverage is **114 full, 19 partial, 10
-defect-blocked and 6 unimplemented cases**. Seven newly evidenced accessibility
-cases remain partial because only Chromium was executed; focus-style and zoom
-checks have additional documented limits. Two cases are blocked by BUG-04/BUG-06.
-The mobile-phase baseline was 114 / 12 / 8 / 15. Six swipe cases remain partial
-because native WebKit gesture evidence is unavailable. The tablet case is full
-for its passing 768px steps; its combined workflow fails at smaller widths.
-The historical desktop baseline remains 113 full, 6 partial, 4 defect-blocked and
-26 unimplemented, with its original execution results retained.
-The original 77-workflow scope references 123 manual IDs; controlled-state and
-virtual-clock limitations remain documented.
+manual IDs**. Current calculated coverage is **128 Full, 11 Partial, 10
+Defect-blocked, 0 Not automated**. All six previously unautomated cases are now
+verified in all three desktop engines; eight Partial cases became Full.
+Twenty-one cases remain short of Full verification, so this is not 100% manual
+verification: six native WebKit swipe gaps, four Firefox keyboard verification
+gaps (two also need broader visual focus assessment), one actual-browser-zoom
+gap, and ten defect-blocked cases remain.
+No screen-reader speech, native gesture, actual zoom or full WCAG claim is made.
+The 11 previously confirmed findings remain unchanged; none was fixed or
+downgraded, and no new application defect was confirmed in this focused scope.
+
+Historical baselines remain documented: desktop 113 / 6 / 4 / 26, mobile
+114 / 12 / 8 / 15, and accessibility 114 / 19 / 10 / 6. The original
+77-workflow scope references 123 manual IDs. Controlled/virtual assertions and
+their historical limitations are retained alongside the new natural/real-time
+evidence; browser instances do not add manual cases.
 
 | Finding | Preserved expected behavior and historical observation |
 | --- | --- |
@@ -214,19 +250,23 @@ The workbook's separate accessibility/mobile defect mappings are preserved.
 - [Diagnostics: screenshots, videos and trace analysis](docs/diagnostics.md)
 - [Mobile and responsive testing](docs/mobile-testing.md)
 - [Accessibility testing and defect verification](docs/accessibility-testing.md)
+- [Remaining manual coverage and Partial-case review](docs/remaining-coverage.md)
 - [Manual traceability](docs/test-traceability-matrix.md)
 - Reviewed reports: [setup](screenshots/setup/html-report.png),
   [network](screenshots/network-interception/html-report.png),
   [mocking](screenshots/response-mocking/html-report.png) and
   [cross-browser](screenshots/cross-browser/html-report.png), and
   [mobile](screenshots/mobile/html-report.png), and
-  [accessibility](screenshots/accessibility/html-report.png).
+  [accessibility](screenshots/accessibility/html-report.png),
+  [remaining coverage](screenshots/remaining-coverage/html-report.png), and
+  [source-precondition keyboard follow-up](screenshots/remaining-coverage/keyboard-report.png).
 
 All 11 historical images are preserved byte-for-byte; nine reviewed diagnostics
 PNGs were added under `screenshots/diagnostics/`. All 20 pre-mobile images remain
 unchanged; ten reviewed mobile PNGs are under `screenshots/mobile/`. The 30
 pre-accessibility images are unchanged; nine accessibility PNGs are under
-`screenshots/accessibility/`. Original command blocks and
+`screenshots/accessibility/`. All 39 prior PNGs are preserved; 14 reviewed
+remaining-coverage PNGs are under `screenshots/remaining-coverage/`. Original command blocks and
 historical images may show old task paths; active links and current command
 equivalents use the new structure. Detailed execution artifacts, including
 `.temp/task3-final-run/`, remain local and ignored.
@@ -255,7 +295,7 @@ dependencies, binaries, profiles,
 caches, generated reports, videos, traces, logs and secrets stay excluded from
 Git. Evidence allowlists permit only the reviewed images.
 
-Planned work includes the 35 cases short of full verification, unresolved
+Planned work includes the 21 cases short of full verification, unresolved
 findings, native WebKit/physical-device gestures, wider accessibility/browser
 verification, human screen-reader testing, actual zoom, and E2E scenarios.
 The E2E directory contains only a placeholder.
@@ -268,3 +308,8 @@ unimplemented manual cases and supplements five already-full D-Pad cases.
 Accessibility adds evidence for nine formerly unimplemented cases; seven remain
 partial and two are defect-blocked. Separate raw runs are preserved under
 `.temp/accessibility/`. Earlier tests, originals, configuration and archives are unchanged.
+
+Remaining-coverage artifacts are isolated under `.temp/remaining-coverage/`. All
+six formerly unimplemented cases now have three-engine evidence; residual native
+gesture, human visual focus and actual-zoom limits remain explicit. The original
+HTML/Excel, configuration, dependencies, storage and historical archives are unchanged.
