@@ -104,11 +104,11 @@ This matrix retains concise scenario summaries/IDs. The original manual workbook
 | GA-S19-TC-002 | Verify Tablet Layout | 768px emulated viewport; both mobile engines | Uncovered | [responsive-layout.spec.ts](../tests/mobile/responsive-layout.spec.ts) | Full | Not run in Task 3; Mobile: mobile-chrome: 768px substep passed; mobile-safari: 768px substep passed; containing workflow failed at smaller widths | — | Mobile phase; viewport emulation only |
 | GA-S19-TC-003 | Verify Mobile Layout | Emulated responsive widths; correct assertions fail | Uncovered | [responsive-layout.spec.ts](../tests/mobile/responsive-layout.spec.ts) | Defect-blocked / see results | Not run in Task 3; Mobile: mobile-chrome: failed (retry also failed); mobile-safari: failed (retry also failed) | MOB-NEW-02, MOB-NEW-03 | Mobile phase reproduction; fix/retest pending |
 | GA-S19-TC-004 | Verify Tile Readability | Emulated responsive widths; correct assertions fail | Uncovered | [responsive-layout.spec.ts](../tests/mobile/responsive-layout.spec.ts) | Defect-blocked / see results | Not run in Task 3; Mobile: mobile-chrome: failed (retry also failed); mobile-safari: failed (retry also failed) | MOB-NEW-01 | Mobile phase reproduction; fix/retest pending |
-| GA-S20-TC-001 | Verify Keyboard Navigation | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| GA-S20-TC-002 | Verify Focus Indicator | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| GA-S20-TC-003 | Verify Accessible Button Names | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| GA-S20-TC-004 | Verify Keyboard Access to Game Controls | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| GA-S20-TC-005 | Verify Focus Behavior in Game Over Overlay | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | BUG-04 | Later visual/accessibility/manual review |
+| GA-S20-TC-001 | Verify Keyboard Navigation | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (manual steps passed in Chromium; Firefox/WebKit not executed) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| GA-S20-TC-002 | Verify Focus Indicator | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (Chromium focus-style evidence; visual/cross-browser review remains) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| GA-S20-TC-003 | Verify Accessible Button Names | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (manual steps passed in Chromium; Firefox/WebKit not executed) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| GA-S20-TC-004 | Verify Keyboard Access to Game Controls | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (manual steps passed in Chromium; Firefox/WebKit not executed) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| GA-S20-TC-005 | Verify Focus Behavior in Game Over Overlay | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts); [semantics.spec.ts](../tests/accessibility/semantics.spec.ts) | Defect-blocked / see results | Not run in Task 3; Accessibility Chromium: overlay button reachability: passed; BUG-04 contract: failed (retry also failed) | BUG-04 | Accessibility phase reproduction; fix/retest pending |
 | PS-S01-TC-001 | Initial Shop State & Product Catalog | Desktop; source constraints documented | Partial: Task 2 TC04 (balance only) | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
 | PS-S01-TC-002 | Initial Shop State & Product Catalog | Desktop; source constraints documented | Uncovered | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
 | PS-S02-TC-001 | Add Products to Cart | Desktop; source constraints documented | Partial: Task 2 TC04 (Undo only) | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
@@ -162,12 +162,12 @@ This matrix retains concise scenario summaries/IDs. The original manual workbook
 | PS-S11-TC-003 | Boundary Cases & Error Handling | Desktop; source constraints documented | Uncovered | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Defect-blocked / see results | chromium: failed (retry); firefox: failed (retry); webkit: failed (retry) | T3-NEW-01 (automation finding) | Task 3 reproduction; application fix/retest pending |
 | PS-S12-TC-001 | UI, Responsiveness & Accessibility | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
 | PS-S12-TC-002 | UI, Responsiveness & Accessibility | Emulated responsive widths; correct assertions fail | Uncovered | [responsive-layout.spec.ts](../tests/mobile/responsive-layout.spec.ts) | Defect-blocked / see results | Not run in Task 3; Mobile: mobile-chrome: failed (retry also failed); mobile-safari: failed (retry also failed); Header-capture follow-up: both initial attempts failed BUG-05; WebKit retry timed out waiting for checkout stability | BUG-05 | Mobile phase reproduction; fix/retest pending |
-| PS-S12-TC-003 | UI, Responsiveness & Accessibility | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| PS-S12-TC-004 | UI, Responsiveness & Accessibility | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
-| PS-S12-TC-005 | UI, Responsiveness & Accessibility | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | BUG-06 | Later visual/accessibility/manual review |
+| PS-S12-TC-003 | UI, Responsiveness & Accessibility | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (manual steps passed in Chromium; Firefox/WebKit not executed) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| PS-S12-TC-004 | UI, Responsiveness & Accessibility | Chromium accessibility; source expectations retained | Uncovered | [keyboard.spec.ts](../tests/accessibility/keyboard.spec.ts) | Partial (Chromium focus-style evidence; visual/cross-browser review remains) | Not run in Task 3; Accessibility Chromium: manual workflow: passed | — | Accessibility phase partial; documented verification remains |
+| PS-S12-TC-005 | UI, Responsiveness & Accessibility | Chromium accessibility; source expectations retained | Uncovered | [semantics.spec.ts](../tests/accessibility/semantics.spec.ts) | Defect-blocked / see results | Not run in Task 3; Accessibility Chromium: BUG-06 contract: failed (retry also failed) | BUG-06 | Accessibility phase reproduction; fix/retest pending |
 | PS-S12-TC-006 | UI, Responsiveness & Accessibility | Desktop; source constraints documented | Uncovered | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
 | PS-S12-TC-007 | UI, Responsiveness & Accessibility | Desktop; source constraints documented | Uncovered | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
-| PS-S12-TC-008 | UI, Responsiveness & Accessibility | Specialist/mobile/manual | Uncovered | — | Not automated | Not run in Task 3 | — | Later visual/accessibility/manual review |
+| PS-S12-TC-008 | UI, Responsiveness & Accessibility | Chromium accessibility; source expectations retained | Uncovered | [zoom.spec.ts](../tests/accessibility/zoom.spec.ts) | Partial (actual 200% zoom unavailable; reflow only) | Not run in Task 3; Accessibility Chromium: manual workflow: passed; zoom signals unchanged; 640px fallback is not browser zoom | — | Accessibility phase partial; documented verification remains |
 | PS-S12-TC-009 | UI, Responsiveness & Accessibility | Desktop; source constraints documented | Uncovered | [power-shop.spec.ts](../tests/functional/power-shop.spec.ts) | Full | chromium: passed; firefox: passed; webkit: passed | — | Task 3 |
 
 ## Previously reported defects
@@ -177,16 +177,16 @@ This matrix retains concise scenario summaries/IDs. The original manual workbook
 | BUG-01 | Deadlock recovery leaves the board stuck (soft-lock) | GA-S11-TC-003 | Task 3 stable-build reproduction |
 | BUG-02 | New Game / Play Again does not reset Undo charges | GA-S12-TC-004 | Task 3 stable-build reproduction |
 | BUG-03 | 2048 milestone bonus can be farmed with Undo | GA-S13-TC-004 | Task 3 stable-build reproduction |
-| BUG-04 | Overlays and board are not exposed to keyboard/assistive technology users | GA-S20-TC-005 | Later accessibility/mobile review |
+| BUG-04 | Overlays and board are not exposed to keyboard/assistive technology users | GA-S20-TC-005 | Reproduced in Chromium accessibility phase |
 | BUG-05 | Power Shop header control is clipped at 320px viewport | PS-S12-TC-002 | Reproduced in both mobile projects; see mobile phase |
-| BUG-06 | Product action names do not identify their associated power-up | PS-S12-TC-005 | Later accessibility/mobile review |
+| BUG-06 | Product action names do not identify their associated power-up | PS-S12-TC-005 | Reproduced in Chromium accessibility phase |
 
 
 ## Mobile phase update - 16 December 2026
 
 The 149 original case rows above remain authoritative. Only 16 rows received mobile evidence: eleven previously unimplemented cases and five already-full D-Pad cases. No browser execution is counted as an extra manual case. Original desktop results and prior coverage fields are retained.
 
-Current calculated coverage: **114 Full, 12 Partial, 8 Defect-blocked, 15 Not automated** (149 total). Before this phase: 113 / 6 / 4 / 26.
+Mobile-phase coverage (before accessibility): **114 Full, 12 Partial, 8 Defect-blocked, 15 Not automated** (149 total). Before this phase: 113 / 6 / 4 / 26.
 
 The original Full definition above describes desktop evidence. For mobile-only updates, Full means the case's required viewport steps passed in both named emulated projects; tablet case GA-S19-TC-002 is based on the successful 768px substep even though its containing workflow failed at smaller widths. Six swipe cases remain Partial because WebKit coverage is synthetic. No claim of physical-device or native WebKit swipe verification is made.
 
@@ -201,3 +201,14 @@ Newly implemented cases: GA-S03-TC-004, GA-S17-TC-001, GA-S17-TC-002, GA-S17-TC-
 These are automation finding IDs, not invented manual case IDs or replacements for workbook mappings. Workbook BUG-05 remains distinct from seeded BUG_05 (leaderboard sort mismatch); seeded flags remain disabled. All four earlier confirmed findings remain documented and unchanged.
 
 Remaining cases are listed by their unchanged rows: desktop layout-only checks, accessibility/actual browser zoom, and long UI-only game/purchase integrations remain outside this phase. See [mobile methodology, actual results and limitations](mobile-testing.md).
+
+
+## Accessibility phase update - 17 December 2026
+
+Current calculated coverage: **114 Full, 19 Partial, 10 Defect-blocked, 6 Not automated** (149 total). The phase adds evidence only to nine previously unimplemented accessibility rows; all other case rows, IDs, defect mappings and prior execution strings remain unchanged. The before-phase figures were 114 / 12 / 8 / 15.
+
+All seven passing manual-case implementations remain Partial: this execution is Chromium only, and the original desktop Full definition requires all three engines. Focus-style checks additionally require broader visual judgment, and PS-S12-TC-008 did not establish actual browser zoom. No new Full classification is claimed.
+
+GA-S20-TC-005 records a passing original overlay-button-reachability subset and a failing BUG-04 contract from Bug Reports I5. The workbook itself notes that the simpler case passed while the stronger related defect remained; current overall classification is Defect-blocked. PS-S12-TC-005 reproduces BUG-06, including the required reload. Both defects are original workbook IDs, distinct from seeded BUG_04/BUG_06. Seeded flags were off.
+
+Supplemental contrast workflow A11Y-NEW-01 finds selected active shop text below its size-appropriate contrast threshold. It introduces no invented manual ID and does not add a matrix case or claim full WCAG conformance. Six cases remain unimplemented: two desktop-layout cases and four long natural-gameplay/purchase cases. See [accessibility methodology and actual results](accessibility-testing.md).

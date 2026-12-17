@@ -70,3 +70,14 @@ screenshots/mobile/*
 !screenshots/mobile/webkit-board-375px.png
 !screenshots/mobile/chromium-viewport-320px.png
 !screenshots/mobile/html-report.png
+!screenshots/accessibility/
+screenshots/accessibility/*
+!screenshots/accessibility/grid-keyboard-focus.png
+!screenshots/accessibility/shop-keyboard-focus.png
+!screenshots/accessibility/keyboard-checkout.png
+!screenshots/accessibility/gameover-reachable-actions.png
+!screenshots/accessibility/BUG-04-gameover.png
+!screenshots/accessibility/BUG-06-product-controls.png
+!screenshots/accessibility/shop-text-contrast.png
+!screenshots/accessibility/zoom-probe-reflow-only.png
+!screenshots/accessibility/html-report.png
